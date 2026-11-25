@@ -1,0 +1,59 @@
+{
+  "status": "success",
+  "results": [
+    {
+      "status": "success",
+      "filename": "solutions-automation-workflow.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26cacamma/solutions-automation-workflow.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26cacamma/solutions-automation-workflow.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26cacamma/solutions-automation-workflow.png",
+      "requested_size": "1280x720",
+      "size": "1280x720",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "solutions-operational-system.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26oycamlq/solutions-operational-system.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26oycamlq/solutions-operational-system.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag26oycamlq/solutions-operational-system.png",
+      "requested_size": "1280x720",
+      "size": "1280x720",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "solutions-documents-qr.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag263ycamoa/solutions-documents-qr.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag263ycamoa/solutions-documents-qr.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag263ycamoa/solutions-documents-qr.png",
+      "requested_size": "1280x720",
+      "size": "1280x720",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "solutions-data-dashboards.jpg",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag27iqcamnq/solutions-data-dashboards.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag27iqcamnq/solutions-data-dashboards.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ag27iqcamnq/solutions-data-dashboards.png",
+      "requested_size": "1280x720",
+      "size": "1280x720",
+      "size_adjustments": []
+    },
+    {
+      "status": "success",
+      "filename": "hero-automation-engine.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ahu6macamlq/hero-automation-engine.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ahu6macamlq/hero-automation-engine.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/246449/2026-11-24/3ahu6macamlq/hero-automation-engine.png",
+      "requested_size": "1280x720",
+      "size": "1280x720",
+      "size_adjustments": []
+    }
+  ],
+  "success_count": 5,
+  "failed_count": 0,
+  "running_count": 0,
+  "message": "Generated 5/5 images total"
+}
