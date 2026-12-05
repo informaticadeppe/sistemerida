@@ -1,127 +1,87 @@
-import { Mail, MapPin, Phone, ArrowUp } from 'lucide-react';
-import { Container, WhatsAppGlyph } from './primitives';
-import { BrandMark } from './Navbar';
-import { CONTACT, NAV_LINKS, WHATSAPP_DEFAULT_MESSAGE, whatsappLink } from '@/lib/site';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { site, whatsappLink } from '@/lib/site';
+import { BrandLock, sectionShell } from './parts';
+
+const year = new Date().getFullYear();
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-brand-ink text-white">
-      {/* Barra superior degradada */}
-      <div
-        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-brand-azure via-brand-mint to-brand-emerald"
-        aria-hidden="true"
-      />
-
-      {/* Destellos ambientales de color */}
-      <div
-        className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-brand-azure/15 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-brand-emerald/10 blur-3xl"
-        aria-hidden="true"
-      />
-
-      <Container className="relative py-14 lg:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-12">
+    <footer className="border-t border-white/10 bg-brand-primary-deep pb-8 pt-12 text-white">
+      <div className={sectionShell}>
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)_minmax(0,1fr)] lg:gap-12">
           <div>
-            {/* Ajuste automático por si BrandMark tiene texto oscuro */}
-            <div className="[&_span]:text-white">
-              <BrandMark />
-            </div>
-            <p className="mt-5 max-w-xs text-[13.5px] leading-[1.7] text-white/70">
-              Automatización de procesos administrativos y operativos para empresas, comercios y organizaciones.
-            </p>
-            <a
-              href={whatsappLink(WHATSAPP_DEFAULT_MESSAGE)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2.5 rounded-xl bg-brand-emerald px-4 text-[13px] font-semibold text-brand-ink shadow-lg shadow-brand-emerald/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
-            >
-              <WhatsAppGlyph className="h-4 w-4 text-brand-ink" />
-              Hablar por WhatsApp
+            <a href="#inicio" aria-label="SisteMérida, ir al inicio" className="inline-block rounded-md">
+              <BrandLock emblemClassName="h-11 w-11" wordmarkClassName="text-[19px]" />
             </a>
+            <p className="mt-5 max-w-[26rem] text-[13.5px] leading-relaxed text-white/65">
+              Automatización de procesos administrativos y operativos para empresas y comercios en
+              Venezuela. Sistemas web a la medida que siguen trabajando sin internet.
+            </p>
           </div>
 
-          <nav aria-label="Enlaces de la página">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-mint">
-              Explorar
+          <nav aria-label="Navegación del pie de página">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+              Secciones
             </h2>
-            <ul className="mt-4 space-y-1">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
+            <ul className="mt-4 space-y-2.5">
+              {[...site.nav, { label: 'Contacto', href: '#contacto' }].map((item) => (
+                <li key={item.href}>
                   <a
-                    href={link.href}
-                    className="inline-flex min-h-[38px] items-center rounded-md text-[13.5px] font-medium text-white/75 transition-colors hover:text-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+                    href={item.href}
+                    className="text-[13.5px] text-white/70 transition-colors hover:text-brand-accent-light"
                   >
-                    {link.label}
+                    {item.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#diagnostico"
-                  className="inline-flex min-h-[38px] items-center rounded-md text-[13.5px] font-medium text-white/75 transition-colors hover:text-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
-                >
-                  Asesoría gratuita
-                </a>
-              </li>
             </ul>
           </nav>
 
           <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-mint">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
               Contacto
             </h2>
-            <ul className="mt-4 space-y-3.5">
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-mint">
-                  <MapPin className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                </span>
-                <span className="pt-1 text-[13.5px] leading-snug text-white/80">{CONTACT.location}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-mint">
-                  <Phone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                </span>
+            <ul className="mt-4 space-y-3">
+              <li>
                 <a
-                  href={`tel:+${CONTACT.phoneDisplay.replace(/\D/g, '')}`}
-                  className="rounded pt-1 text-[13.5px] leading-snug text-white/80 transition-colors hover:text-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+                  href={whatsappLink(site.messages.default)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 text-[13.5px] text-white/70 transition-colors hover:text-white"
                 >
-                  {CONTACT.phoneDisplay}
+                  <Phone className="mt-px h-4 w-4 shrink-0 text-brand-secondary-light" aria-hidden="true" />
+                  {site.whatsapp.display}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-mint">
-                  <Mail className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                </span>
+              <li>
                 <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="rounded break-all pt-1 text-[13.5px] leading-snug text-white/80 transition-colors hover:text-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
+                  href={`mailto:${site.email}`}
+                  className="flex items-start gap-2.5 break-all text-[13.5px] text-white/70 transition-colors hover:text-white"
                 >
-                  {CONTACT.email}
+                  <Mail className="mt-px h-4 w-4 shrink-0 text-brand-secondary-light" aria-hidden="true" />
+                  {site.email}
                 </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-[13.5px] text-white/70">
+                <MapPin className="mt-px h-4 w-4 shrink-0 text-brand-secondary-light" aria-hidden="true" />
+                <span>
+                  {site.location.display}
+                  <span className="mt-0.5 block text-[12.5px] text-white/55">{site.hours}</span>
+                </span>
               </li>
             </ul>
-            <p className="mt-4 text-[12px] text-white/50">{CONTACT.hours}</p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center">
-          <p className="text-[12px] text-white/55">
-            © {year} SisteMérida. Todos los derechos reservados.
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[12.5px] text-white/55">
+            © {year} {site.name}. Todos los derechos reservados.
           </p>
-          <a
-            href="#inicio"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-white/5 px-3 text-[12px] font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-ink"
-          >
-            Volver arriba
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <p className="text-[12.5px] text-white/55">
+            Hecho en {site.location.city}, {site.location.country}.
+          </p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

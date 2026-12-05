@@ -1,110 +1,94 @@
-import { ArrowUpRight, Clock3, ShieldCheck, MessageSquare } from 'lucide-react';
-import { ActionButton, ActionLink, Container, WhatsAppGlyph } from './primitives';
-import { useDiagnostic } from './DiagnosticDialog';
-import { WHATSAPP_DEFAULT_MESSAGE, whatsappLink, CONTACT } from '@/lib/site';
+import { Clock, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { site } from '@/lib/site';
+import { panelStrong, sectionShell, WhatsAppCta } from './parts';
 
-const ASSURANCES = [
-  { icon: Clock3, text: '15 minutos, sin costo' },
-  { icon: MessageSquare, text: 'Sin discurso de ventas' },
-  { icon: ShieldCheck, text: 'Confidencialidad de tus datos' },
+const reassurance = [
+  { icon: MapPin, text: 'Atención directa en Mérida' },
+  { icon: Clock, text: 'Respuesta el mismo día hábil' },
+  { icon: ShieldCheck, text: 'Sin contratos de licencia forzosos' },
 ];
 
 export function FinalCTA() {
-  const { openDiagnostic } = useDiagnostic();
-
   return (
-    <section
-      id="diagnostico"
-      aria-labelledby="cta-title"
-      className="relative overflow-hidden bg-section-tint px-5 pb-20 pt-16 sm:px-8 lg:pb-28 lg:pt-20"
-    >
-      <div
-        className="pointer-events-none absolute inset-0 bg-dots-soft opacity-30 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_10%,transparent_75%)]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[24px] bg-hero-mesh px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-        <div className="pointer-events-none absolute inset-0 bg-blueprint-light opacity-40" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute -right-24 -top-28 h-[420px] w-[420px] rounded-full bg-brand-azure/30 blur-3xl"
+    <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-[72px]">
+      <div className="relative isolate overflow-hidden border-t border-white/10 bg-brand-primary-deep">
+        <img
+          src="/assets/hero-andes-dusk.png"
+          alt=""
           aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
-        <div
-          className="pointer-events-none absolute -bottom-32 left-1/3 h-[320px] w-[320px] rounded-full bg-brand-emerald/25 blur-3xl"
-          aria-hidden="true"
-        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-primary-deep via-brand-primary-deep/95 to-brand-primary-deep/70" />
+        <div aria-hidden="true" className="brand-aurora absolute inset-0" />
+        <div aria-hidden="true" className="brand-grid-lines absolute inset-0" />
 
-        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
-          <div>
-            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-mint">
-              <span className="h-[2px] w-6 bg-brand-mint" aria-hidden="true" />
-              Asesoría gratuita
-            </p>
-            <h2
-              id="cta-title"
-              className="mt-5 max-w-xl font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px] lg:text-[42px]"
-            >
-              Descubre hoy qué procesos de tu negocio puedes automatizar.
-            </h2>
-            <p className="mt-5 max-w-lg text-[15.5px] leading-[1.72] text-white/65">
-              Agenda 15 minutos con nosotros. Revisamos tu operación actual, identificamos las dos tareas que más
-              tiempo te consumen y te decimos con claridad si un sistema las resuelve.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ActionButton variant="light" size="lg" onClick={openDiagnostic} className="w-full sm:w-auto">
-                Agendar asesoría gratuita
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </ActionButton>
-              <ActionLink
-                href={whatsappLink(WHATSAPP_DEFAULT_MESSAGE)}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outline-light"
-                size="lg"
-                className="w-full sm:w-auto"
+        <div className={`${sectionShell} py-16 sm:py-20`}>
+          <div className="grid gap-9 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-14">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-accent/30 bg-brand-accent/[0.08] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-accent-light">
+                <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                Hablemos hoy
+              </span>
+              <h2
+                id="contacto-title"
+                className="mt-5 text-[29px] font-extrabold leading-[1.1] tracking-[-0.025em] text-white sm:text-[36px] lg:text-[42px]"
               >
-                <WhatsAppGlyph />
-                Escribir por WhatsApp
-              </ActionLink>
+                Deja el cuaderno donde está.
+                <span className="mt-1 block text-brand-accent-light">
+                  Tu negocio puede trabajar solo.
+                </span>
+              </h2>
+              <p className="mt-4 max-w-[34rem] text-[15.5px] leading-relaxed text-white/70">
+                Escríbenos por WhatsApp y te decimos, sin compromiso, qué procesos conviene automatizar
+                primero y cuánto tomaría. Si no somos la solución, te lo decimos claro.
+              </p>
+
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <WhatsAppCta message={site.messages.final} className="w-full sm:w-auto">
+                  Escribir por WhatsApp
+                </WhatsAppCta>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-white/20 px-5 text-[15px] font-semibold text-white transition-colors hover:border-brand-secondary/60 hover:bg-white/[0.07]"
+                >
+                  Enviar un correo
+                </a>
+              </div>
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-              {ASSURANCES.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2 text-[12.5px] font-medium text-white/55">
-                  <Icon className="h-4 w-4 text-brand-mint" strokeWidth={1.7} aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm sm:p-6">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/45">
-              Qué revisamos en la llamada
-            </p>
-            <ol className="mt-4 space-y-3.5">
-              {[
-                'Dónde se concentra el trabajo manual de tu equipo.',
-                'Qué datos ya tienes y cuáles faltan para operar.',
-                'Qué módulo conviene construir primero.',
-                'Un estimado de tiempo y alcance, sin compromiso.',
-              ].map((item, i) => (
-                <li key={item} className="flex gap-3">
-                  <span className="tabular flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-brand-mint/40 bg-brand-mint/10 text-[10.5px] font-semibold text-brand-mint">
-                    {i + 1}
-                  </span>
-                  <span className="text-[13px] leading-[1.6] text-white/75">{item}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-              <p className="text-[11.5px] text-white/40">También puedes escribirnos directo</p>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="rounded text-[11.5px] font-semibold text-white/80 underline decoration-white/30 underline-offset-2 transition-colors hover:text-white hover:decoration-brand-mint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-midnight"
-              >
-                {CONTACT.email}
-              </a>
+            <div className={`${panelStrong} p-5 sm:p-6`}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
+                Contacto directo
+              </p>
+              <dl className="mt-4 space-y-4">
+                <div>
+                  <dt className="text-[11.5px] uppercase tracking-[0.1em] text-white/55">WhatsApp</dt>
+                  <dd className="mt-0.5 font-display text-[17px] font-semibold text-white">
+                    {site.whatsapp.display}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11.5px] uppercase tracking-[0.1em] text-white/55">Correo</dt>
+                  <dd className="mt-0.5 break-all text-[15px] font-medium text-white">{site.email}</dd>
+                </div>
+                <div>
+                  <dt className="text-[11.5px] uppercase tracking-[0.1em] text-white/55">
+                    Ubicación
+                  </dt>
+                  <dd className="mt-0.5 text-[15px] font-medium text-white">{site.location.display}</dd>
+                </div>
+              </dl>
+              <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
+                {reassurance.map((item) => (
+                  <li key={item.text} className="flex items-center gap-2.5 text-[13px] text-white/70">
+                    <item.icon
+                      className="h-3.5 w-3.5 shrink-0 text-brand-secondary-light"
+                      aria-hidden="true"
+                    />
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

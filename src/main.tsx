@@ -16,18 +16,12 @@ async function initializeApp() {
     return;
   }
 
-  try {
-    await loadRuntimeConfig();
-    console.log('Runtime configuration loaded successfully');
-  } catch (error) {
-    console.warn(
-      'Failed to load runtime configuration, using defaults:',
-      error
-    );
-  }
-
-  // Render the app
+  // Render immediately so the first paint never waits on the network. The
+  // runtime config is optional for this landing page and resolves in the
+  // background, so a slow or hanging /api/config cannot blank the page.
   createRoot(document.getElementById('root')!).render(<App />);
+
+  await loadRuntimeConfig();
 }
 
 // Initialize the app

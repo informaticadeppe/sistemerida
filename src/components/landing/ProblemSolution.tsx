@@ -1,158 +1,112 @@
-import { ArrowRight, CheckCircle2, Minus, XCircle } from 'lucide-react';
-import { Container, SectionHeading } from './primitives';
+import { Check, Clock, TriangleAlert, WifiOff } from 'lucide-react';
+import { darkSection, panel, panelStrong, sectionShell, SectionHeading, WhatsAppCta } from './parts';
+import { site } from '@/lib/site';
 
-const BEFORE = [
-  { title: 'Datos repartidos en cinco archivos', detail: 'Cada área tiene su versión y nadie sabe cuál es la buena.' },
-  { title: 'Cierres de caja calculados a mano', detail: 'Horas cuadrando montos y diferencias que no se explican.' },
-  { title: 'Errores de cobro y doble facturación', detail: 'Se detectan días después, cuando el cliente ya reclamó.' },
-  { title: 'Reportes que llegan tarde', detail: 'Para cuando el informe está listo, la decisión ya pasó.' },
+const manualPain = [
+  'Cierres de caja hechos de memoria al final del día.',
+  'Inventario en un cuaderno y precios en tres hojas de Excel.',
+  'Bolívares y dólares anotados en columnas distintas que no cuadran.',
+  'Reportes, constancias y recibos que se hacen a mano, uno por uno.',
+  'Si se va la luz o el internet, el negocio se detiene.',
 ];
 
-const AFTER = [
-  { title: 'Una sola fuente de verdad', detail: 'Cada venta, movimiento y producto actualizado al instante.' },
-  { title: 'Cierre de caja automático', detail: 'Bimonetario, con conciliación y alertas de diferencia.' },
-  { title: 'Inventario que se actualiza solo', detail: 'Mínimos, reposición y trazabilidad sin revisar estantes.' },
-  { title: 'Reportes en un clic', detail: 'Desde el teléfono, con la fecha y el filtro que necesites.' },
+const automatedGain = [
+  { text: 'Cierre de caja automático con totales por método de pago.', offline: false },
+  { text: 'Inventario y precios en un solo lugar, actualizados al instante.', offline: false },
+  { text: 'Caja bimonetaria: bolívares y divisas cuadran en la misma pantalla.', offline: false },
+  { text: 'Reportes y constancias con QR generados en segundos.', offline: false },
+  { text: 'Sigue registrando ventas sin internet y sincroniza cuando vuelve.', offline: true },
 ];
 
 export function ProblemSolution() {
   return (
-    <section
-      id="problema"
-      aria-labelledby="problema-title"
-      className="relative scroll-mt-24 overflow-hidden bg-section-light py-20 lg:py-28"
-    >
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid-soft opacity-[0.55] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000_20%,transparent_78%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -left-24 top-24 h-[320px] w-[320px] rounded-full bg-brand-azure/10 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -right-20 bottom-10 h-[280px] w-[280px] rounded-full bg-brand-emerald/10 blur-3xl"
-        aria-hidden="true"
-      />
+    <section id="problema" aria-labelledby="problema-title" className={darkSection}>
+      <div aria-hidden="true" className="brand-aurora absolute inset-0 opacity-70" />
+      <div className={`${sectionShell} py-16 sm:py-20 lg:py-24`}>
+        <SectionHeading
+          titleId="problema-title"
+          label="El cambio real"
+          title={
+            <>
+              El trabajo manual no se acaba.{' '}
+              <span className="text-brand-secondary-light">Solo cambia de forma.</span>
+            </>
+          }
+          description="La mayoría de los comercios en Mérida no pierde dinero por falta de ventas, sino por procesos repetidos a mano. Esto es lo que cambia cuando el sistema trabaja por ti."
+        />
 
-      <Container className="relative">
-        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <SectionHeading
-            id="problema-title"
-            eyebrow="El problema vs. la solución"
-            title={
-              <>
-                El trabajo manual no es un detalle:
-                <span className="bg-gradient-to-r from-brand-azure to-brand-forest bg-clip-text text-transparent">
-                  {' '}
-                  te está costando dinero.
-                </span>
-              </>
-            }
-          />
-          <p className="max-w-lg text-[16px] leading-[1.72] text-brand-muted lg:pb-2">
-            La mayoría de los negocios no tienen un problema de esfuerzo, sino de sistema. Cuando la información vive
-            en archivos sueltos, cada tarea se repite y cada error se paga dos veces.
-          </p>
-        </div>
-
-        <div className="relative mt-12 grid gap-4 lg:mt-14 lg:grid-cols-2 lg:gap-6">
-          <span
-            className="absolute left-1/2 top-1/2 z-10 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-brand-line bg-white text-brand-muted shadow-[0_10px_24px_-14px_rgba(10,23,48,0.45)] lg:flex"
-            aria-hidden="true"
-          >
-            <Minus className="h-4 w-4" />
-          </span>
-
-          <div className="card-surface rounded-2xl border border-brand-line p-6 shadow-[0_1px_2px_rgba(10,23,48,0.04)] sm:p-8">
-            <div className="flex items-center justify-between gap-3 border-b border-brand-line pb-5">
-              <div>
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-muted">Hoy</p>
-                <h3 className="mt-1.5 font-display text-[19px] font-semibold tracking-[-0.02em] text-brand-ink">
-                  La operación en Excel
-                </h3>
-              </div>
-              <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[10.5px] font-semibold text-red-700">
-                Riesgo alto
+        <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-6">
+          <div className={`${panel} p-5 sm:p-7`}>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-[17px] font-bold text-white">Hoy, con cuaderno y Excel</h3>
+              <span className="rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-white/55">
+                Trabajo manual
               </span>
             </div>
-
-            <ul className="mt-5 space-y-4">
-              {BEFORE.map((item) => (
-                <li key={item.title} className="flex gap-3">
-                  <XCircle className="mt-0.5 h-[18px] w-[18px] shrink-0 text-red-400" strokeWidth={1.9} aria-hidden="true" />
-                  <div>
-                    <p className="text-[14.5px] font-semibold leading-snug text-brand-ink/85">{item.title}</p>
-                    <p className="mt-1 text-[13px] leading-[1.6] text-brand-muted">{item.detail}</p>
-                  </div>
+            <ul className="mt-5 space-y-3.5">
+              {manualPain.map((item) => (
+                <li key={item} className="flex gap-3 text-[14.5px] leading-snug text-white/60">
+                  <TriangleAlert
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent/80"
+                    aria-hidden="true"
+                  />
+                  {item}
                 </li>
               ))}
             </ul>
-
-            <div className="mt-6 rounded-xl border border-dashed border-brand-line bg-brand-fog/60 px-4 py-3">
-              <p className="text-[12px] leading-relaxed text-brand-muted">
-                Costo invisible: <span className="font-semibold text-brand-ink">entre 8 y 15 horas semanales</span> en
-                tareas que un sistema resuelve solo.
-              </p>
+            <div className="mt-6 flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-3 text-[13px] text-white/55">
+              <Clock className="h-4 w-4 shrink-0 text-white/45" aria-hidden="true" />
+              Horas perdidas cada semana que nadie factura.
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl bg-band-gradient p-6 text-white shadow-[0_28px_60px_-32px_rgba(11,42,107,0.7)] sm:p-8">
-            <div className="pointer-events-none absolute inset-0 bg-blueprint-light opacity-50" aria-hidden="true" />
+          <div className={`relative overflow-hidden ${panelStrong} p-5 sm:p-7`}>
             <div
-              className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand-mint/25 blur-3xl"
               aria-hidden="true"
+              className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-secondary/20 blur-3xl"
             />
-            <div className="relative">
-              <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-5">
-                <div>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand-mint">
-                    Con SisteMérida
-                  </p>
-                  <h3 className="mt-1.5 font-display text-[19px] font-semibold tracking-[-0.02em] text-white">
-                    La operación en un sistema
-                  </h3>
-                </div>
-                <span className="rounded-full border border-brand-mint/30 bg-brand-mint/15 px-2.5 py-1 text-[10.5px] font-semibold text-brand-mint">
-                  Control total
-                </span>
-              </div>
-
-              <ul className="mt-5 space-y-4">
-                {AFTER.map((item) => (
-                  <li key={item.title} className="flex gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-mint"
-                      strokeWidth={1.9}
+            <div className="relative flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-[17px] font-bold text-white">Con SisteMérida</h3>
+              <span className="rounded-full border border-brand-secondary/35 bg-brand-secondary/[0.12] px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-brand-secondary-light">
+                Control automático
+              </span>
+            </div>
+            <ul className="relative mt-5 space-y-3.5">
+              {automatedGain.map((item) => (
+                <li
+                  key={item.text}
+                  className={
+                    item.offline
+                      ? '-mx-2 flex gap-3 rounded-xl bg-brand-accent/[0.09] px-2 py-2.5 text-[14.5px] font-medium leading-snug text-white ring-1 ring-inset ring-brand-accent/30'
+                      : 'flex gap-3 text-[14.5px] leading-snug text-white/75'
+                  }
+                >
+                  {item.offline ? (
+                    <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" />
+                  ) : (
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-secondary-light"
                       aria-hidden="true"
                     />
-                    <div>
-                      <p className="text-[14.5px] font-semibold leading-snug text-white">{item.title}</p>
-                      <p className="mt-1 text-[13px] leading-[1.6] text-white/65">{item.detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 flex items-center justify-between gap-4 rounded-xl bg-white/10 px-4 py-3">
-                <p className="text-[12px] leading-relaxed text-white/75">
-                  Mismo equipo. <span className="font-semibold text-white">Un tercio del tiempo administrativo.</span>
-                </p>
-                <a
-                  href="#soluciones"
-                  className="group inline-flex shrink-0 items-center gap-1.5 rounded-lg text-[12.5px] font-semibold text-brand-mint transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mint focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep"
-                >
-                  Ver cómo
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
+                  )}
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+            <div className="relative mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[13px] text-white/55">
+                En tiempo real, desde el teléfono o la computadora.
+              </p>
+              <WhatsAppCta
+                message={site.messages.diagnostico}
+                className="w-full shrink-0 px-4 text-[14px] sm:w-auto"
+              >
+                Revisar mi caso
+              </WhatsAppCta>
             </div>
           </div>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

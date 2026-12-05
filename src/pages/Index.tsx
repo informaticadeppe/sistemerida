@@ -6,19 +6,18 @@ import { Methodology } from '@/components/landing/Methodology';
 import { UseCases } from '@/components/landing/UseCases';
 import { FinalCTA } from '@/components/landing/FinalCTA';
 import { Footer } from '@/components/landing/Footer';
-import { DiagnosticProvider } from '@/components/landing/DiagnosticDialog';
 
-const Index = () => (
-  <DiagnosticProvider>
-    <div className="min-h-screen bg-brand-canvas">
+export default function Index() {
+  return (
+    <div className="min-h-screen bg-brand-primary-deep">
       <a
-        href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        href="#soluciones"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-brand-accent focus:px-4 focus:py-2 focus:text-[14px] focus:font-semibold focus:text-brand-ink"
       >
         Saltar al contenido
       </a>
       <Navbar />
-      <main id="contenido">
+      <main>
         <Hero />
         <ProblemSolution />
         <Solutions />
@@ -28,7 +27,5 @@ const Index = () => (
       </main>
       <Footer />
     </div>
-  </DiagnosticProvider>
-);
-
-export default Index;
+  );
+}

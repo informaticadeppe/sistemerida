@@ -10,40 +10,11 @@ let configLoading = true;
 const defaultConfig = {
   API_BASE_URL: 'http://127.0.0.1:8000', // Only used if runtime config fails to load
 };
-
 // Function to load runtime configuration
 export async function loadRuntimeConfig(): Promise<void> {
-  try {
-    console.log('🔧 DEBUG: Starting to load runtime config...');
-    // Try to load configuration from a config endpoint
-    const response = await fetch('/api/config');
-    if (response.ok) {
-      const contentType = response.headers.get('content-type');
-      // Only parse as JSON if the response is actually JSON
-      if (contentType && contentType.includes('application/json')) {
-        runtimeConfig = await response.json();
-        console.log('Runtime config loaded successfully');
-      } else {
-        console.log(
-          'Config endpoint returned non-JSON response, skipping runtime config'
-        );
-      }
-    } else {
-      console.log(
-        '🔧 DEBUG: Config fetch failed with status:',
-        response.status
-      );
-    }
-  } catch (error) {
-    console.log('Failed to load runtime config, using defaults:', error);
-  } finally {
-    configLoading = false;
-    console.log(
-      '🔧 DEBUG: Config loading finished, configLoading set to false'
-    );
-  }
+  // Desactivado porque el proyecto es 100% frontend sin backend
+  configLoading = false;
 }
-
 // Get current configuration
 export function getConfig() {
   // If config is still loading, return default config to avoid using stale Vite env vars
